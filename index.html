@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#020308" />
+  <title>Đêm Giáng sinh — Ngọc Mai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Mali:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-stage="snowflake">
+  <!-- Background twinkling stars & falling 6-point snowflakes -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Three.js 3D scene (snowflake -> big pink tree -> docked tree -> 3D heart) -->
+  <canvas
+    id="scene"
+    tabindex="0"
+    role="img"
+    aria-label="Bông tuyết 3D. Kéo để xoay, chạm hoặc nhấn Enter để tạo cây thông."
+  ></canvas>
+
+  <!-- Top-left minimal floating audio control -->
+  <aside id="controls" aria-label="Điều khiển nhạc">
+    <button
+      id="sound-switch"
+      type="button"
+      aria-label="Bật nhạc"
+      aria-pressed="false"
+      data-playing="false"
+      title="Bật / Tắt nhạc"
+    >
+      <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V6l11-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
+        <path class="slash" d="M4 4l16 16" />
+      </svg>
+    </button>
+  </aside>
+
+  <!-- Subtle bottom hint -->
+  <p id="stage-hint" aria-live="polite"></p>
+
+  <!-- Stage 3: Portrait & Christmas Letter -->
+  <main id="memory-stage" aria-hidden="true">
+    <div id="portrait-wrap">
+      <img
+        id="memory-portrait"
+        alt="Bức ảnh kỷ niệm"
+        decoding="async"
+      />
+    </div>
+
+    <section id="memory-greeting" aria-label="Lời chúc Giáng sinh">
+      <h1 id="greeting-title">Merry Christmas</h1>
+      <div class="greeting-divider" aria-hidden="true"></div>
+      <p id="greeting-body"></p>
+    </section>
+  </main>
+
+  <!-- Stage 4: Clickable center text inside the 3D Heart -->
+  <div id="heart-overlay" aria-hidden="true">
+    <button id="heart-love-btn" type="button">Anh yêu em</button>
+  </div>
+
+  <!-- 3-second blackout & golden burst transition overlay -->
+  <div id="blackout-overlay" aria-hidden="true"></div>
+  <div id="burst-flash" aria-hidden="true"></div>
+
+  <!-- Stage 5: Full-screen 3D Golden Mai Blossom Tree -->
+  <section id="mai-stage" aria-hidden="true" aria-label="Cây mai vàng 3D Giáng sinh">
+    <canvas id="mai-canvas"></canvas>
+    <div id="mai-caption">
+      <h2 id="mai-title">Merry Christmas</h2>
+      <p id="mai-name">Ngọc Mai</p>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./mai3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
